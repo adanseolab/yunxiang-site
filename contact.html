@@ -185,4 +185,5 @@ var gi=d.querySelector('.gi');if(gi){var gc=d.createElement('canvas');gi.appendC
 })();
 
 (function(){var H=document.querySelector('.ct');Dots(H.querySelector('canvas'),{shapes:[{stars:1},{el:H.querySelector('.cbox')}]})})();
-</script></body></html>
+</script><script>/* 填好文字的 LINE 連結只有手機能開；電腦一律開加好友 QR 頁 */
+if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.querySelectorAll('a[data-m]').forEach(function(a){a.href=a.dataset.m})</script></body></html>
