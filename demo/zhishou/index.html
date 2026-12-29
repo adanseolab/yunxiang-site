@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>執手門把工坊｜雲想數位行銷示範網站</title>
+<meta name="description" content="雲想數位行銷製作的示範網站，品牌為虛構。">
+<meta name="robots" content="noindex">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@350;600&family=Chiron+Sung+HK:wght@250;400&display=swap">
+<style>
+/* 石 linen=亞麻日光面 stone=石材陰影面 walnut=胡桃木 deep=木頭邊緣 wine=酒，少於2% */
+:root{color-scheme:light;--linen:#E9E6DF;--stone:#C2BDB3;--walnut:#4A3022;--deep:#1C1411;--wine:#6B1A2C;--sung:"Chiron Sung HK","Songti TC","Noto Serif TC",serif;--hei:"Chiron Hei HK","PingFang TC","Noto Sans TC",sans-serif;--door:cubic-bezier(.22,.61,.2,1);--g:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--linen);color:var(--deep);font:350 17px/1.85 var(--hei);overflow-x:clip}
+h1,h2,h3,p,dl,dd,figure,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--sung);font-weight:250;line-height:1.25;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,60px)}
+img{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:.4em;text-decoration-thickness:1px}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+.c{margin:0 -.24em}/* 台灣字形的逗號在字格正中，左右各收一點 */
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="site">
+<style>
+.hero{position:relative;height:100svh;min-height:600px;background:var(--deep);color:var(--linen);overflow:hidden}
+.hero canvas,.hero .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .name{position:absolute;left:var(--g);top:clamp(22px,4vw,48px);font:400 24px/1 var(--sung);letter-spacing:.12em}
+.hero .say{position:absolute;left:var(--g);bottom:clamp(48px,8vh,88px)}
+.hero h1{font-size:clamp(42px,4.7vw,76px);line-height:1.28}
+.hero .say a{display:inline-block;margin-top:18px;padding:10px 0;color:var(--linen);opacity:.92}
+.hit{position:absolute;left:20%;top:36%;width:32%;height:28%;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){.hero canvas,.hero .still{height:64%}.hero .still{object-position:35% 50%}.hero::after{content:"";position:absolute;left:0;right:0;top:46%;height:18.2%;background:linear-gradient(#1C141100,#1C1411)}.hero .say{z-index:1;bottom:56px}.hit{left:5%;width:75%;top:20%;height:26%}}
+</style>
+<section class="hero" aria-label="首屏">
+  <img class="still" src="img/h00.jpg" alt="深色胡桃木門上的一支不鏽鋼門把">
+  <canvas id="door" aria-hidden="true"></canvas>
+  <button class="hit" id="press" aria-label="壓下門把，再開一次門"></button>
+  <p class="name">執手</p>
+  <div class="say"><h1>進門之前<span class="c">，</span><br>手先知道。</h1><a href="#works">看六支門把</a></div>
+</section>
+
+<style>
+.intro{padding:clamp(96px,16vw,220px) var(--g);display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.intro p{grid-column:6/12;font-size:clamp(19px,1.6vw,23px);line-height:2}
+@media(max-width:760px){.intro p{grid-column:1/-1}}
+</style>
+<section class="intro"><p>一扇門每天要開關幾十次，真正碰到它的只有門把。我們只做這一件事：用會記得手溫的材料，做一支你願意握住的門把。</p></section>
+
+<style>
+.works{padding:0 0 clamp(80px,12vw,180px)}
+.works header{padding:0 var(--g) clamp(40px,6vw,88px);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.works header p{max-width:24em}
+.lot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:0 var(--g);margin-bottom:clamp(96px,13vw,200px);align-items:end}
+.lot:last-child{margin-bottom:0}
+.lot figure{grid-column:1/8;overflow:hidden;background:var(--stone);cursor:pointer}
+.lot figure img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .42s var(--door)}
+.lot figure:active img{transform:scale(.985);transition-duration:.14s}
+.lot div{grid-column:9/13}
+.lot:nth-child(even) figure{grid-column:6/13;order:2}
+.lot:nth-child(even) div{grid-column:1/5}
+.lot b{font:250 clamp(56px,7vw,104px)/1 var(--sung);display:block;margin-bottom:.3em}
+.lot h3{font-size:clamp(28px,2.6vw,40px);margin-bottom:.5em}
+.lot ul{list-style:none;margin-top:28px;border-top:1px solid #1C141140}
+.lot li{padding:10px 0;border-bottom:1px solid #1C141140;display:flex;justify-content:space-between;gap:16px;font-size:16px}
+.lot li span:first-child{color:#5b4f47}
+.nav{display:none}
+@media(max-width:760px){
+ .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+ .lot{display:block;flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;margin:0;padding:0}
+ .lot div{padding:28px var(--g) 0;position:relative}.lot b{position:absolute;right:var(--g);top:22px;font-size:52px;margin:0}
+ .lot p{padding-right:0}.lot h3{font-size:32px;padding-right:80px}
+ .nav{display:flex;justify-content:space-between;padding:24px var(--g) 0}.nav button{background:none;border:0;min-height:48px;padding:0;text-decoration:underline;text-underline-offset:.4em}.nav button:disabled{opacity:.35}
+}
+</style>
+<section class="works" id="works">
+  <header><h2>六支門把</h2><p>尺寸為示範資料。輕按照片，感覺它回你一下。</p></header>
+  <div class="rail" id="rail" tabindex="0" aria-label="六支門把，可左右滑動"></div>
+  <div class="nav"><button id="prev">上一件</button><span id="pos" aria-live="polite">1／6</span><button id="next">下一件</button></div>
+</section>
+
+<style>
+.age{background:var(--walnut);color:var(--linen);padding:clamp(88px,13vw,190px) var(--g);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:clamp(48px,7vw,96px)}
+.age h2{grid-column:1/9}.age dl{grid-column:5/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.age dt{font:250 clamp(30px,3vw,44px)/1.2 var(--sung);margin-bottom:14px}
+@media(max-width:760px){.age h2,.age dl{grid-column:1/-1}.age dl{grid-template-columns:1fr;gap:36px}}
+</style>
+<section class="age"><h2>用久了<span class="c">，</span>才算做完。</h2>
+<dl><div><dt>第一天</dt><dd>木頭還有點澀，鋼面看得見拋磨的細紋。</dd></div><div><dt>第一年</dt><dd>手最常碰的地方先變亮，你會看出自己怎麼開門。</dd></div><div><dt>第十年</dt><dd>皮革變深，胡桃木變暖。這時候換掉它，會捨不得。</dd></div></dl></section>
+
+<style>
+.visit{padding:clamp(88px,13vw,190px) var(--g);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:48px;align-items:start}
+.visit .l{grid-column:1/6}.visit .l p{margin-top:28px;max-width:22em}.visit form{grid-column:7/13}
+.q{padding-bottom:36px}.q label,.q legend{font:400 24px/1.4 var(--sung);display:block;padding:0}
+.q small{display:block;font-size:15px;color:#5b4f47;margin:4px 0 8px}
+.q input[type=text],.q textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--deep);border-radius:0;padding:10px 0;min-height:48px;font-size:18px}
+.q textarea{resize:vertical;min-height:84px}
+fieldset.q{border:0;margin:0;padding:0 0 36px}.opts{display:flex;flex-wrap:wrap;gap:4px 28px}.opts label{font:350 18px/1 var(--hei);display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}.opts input{accent-color:var(--wine);width:18px;height:18px;margin:0}
+.err{color:var(--wine);font-size:15px;min-height:0}
+.go{background:var(--wine);color:#fff;border:0;padding:17px 32px;min-height:56px;font-size:18px;cursor:pointer;transition:transform .42s var(--door)}.go:active{transform:translateY(2px);transition-duration:.14s}
+#said{margin-top:24px;font-size:18px}
+footer{background:var(--deep);color:var(--linen);padding:clamp(56px,8vw,110px) var(--g) 64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 24px;align-items:end}
+footer .big{grid-column:1/7;font:250 clamp(88px,17vw,260px)/.95 var(--sung);margin-left:-.05em}footer div{grid-column:8/13}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:.4em}
+@media(max-width:760px){.visit .l,.visit form,footer .big,footer div{grid-column:1/-1}}
+</style>
+<section class="visit" id="visit">
+  <div class="l"><h2>跟我們說說<br>那扇門</h2><p>由做門把的人親自回覆，平日一個工作天內。</p><p>不想填表也可以。週一到週五 10:00 到 18:00，打 (02) 5550-0123，說「我想問一扇門」就好。</p></div>
+  <form id="f" novalidate>
+    <div class="q"><label for="who">怎麼稱呼您？</label><small>回覆時，想先好好叫您的名字。</small><input type="text" id="who" autocomplete="name"><p class="err" id="e-who"></p></div>
+    <fieldset class="q"><legend>門在哪裡？</legend><small>住家和店面每天開門的次數差很多，適合的材料不一樣。</small><div class="opts"><label><input type="radio" name="where" id="w1" value="家裡">家裡</label><label><input type="radio" name="where" id="w2" value="店面">店面</label><label><input type="radio" name="where" id="w3" value="辦公室">辦公室</label></div><p class="err" id="e-where"></p></fieldset>
+    <div class="q"><label for="why">現在的門把，哪裡讓您在意？</label><small>太冰、太鬆、不好看都算。不確定可以空著。</small><textarea id="why"></textarea></div>
+    <div class="q"><label for="how">我們怎麼回您？</label><small>電話或 Email 擇一，只用來回覆這件事。</small><input type="text" id="how"><p class="err" id="e-how"></p></div>
+    <button class="go">請你們看看這扇門</button><p id="said" role="status"></p>
+  </form>
+</section>
+<footer><p class="big">執手</p><div><p>台北市示範路 12 號<br>(02) 5550-0123<br>週一到週五 10:00 到 18:00</p><details><summary>隱私說明</summary><p>您留下的稱呼與聯絡方式只用於回覆詢問。</p></details><p style="margin-top:12px;font-size:15px;opacity:.8">虛構品牌，由雲想數位行銷製作的示範網站。表單不會真的送出。<br><a href="/cases.html">回雲想的案例分享</a></p></div></footer>
+</main>
+
+
+
+
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lots=[
+['walnut','午後','胡桃木','從一把老椅子的扶手開始。坐著的人總會不自覺摸那一段。',['長度','17.5 公分'],['最寬處','4.2 公分'],['表面','天然油三道']],
+['steel','直線','不鏽鋼','本來是工坊自己門上的樣品，用了三年，沒有人想換。',['長度','14.5 公分'],['直徑','21 公厘'],['表面','同方向髮絲紋']],
+['stone','河床','灰石','握起來要像在溪邊撿起一顆石頭，捨不得放回去的那種。',['寬度','約 13 公分'],['表面','只磨不上光'],['花紋','每顆不同']],
+['linen','三十四圈','亞麻繩與鋼','給冬天早上的門。手不必先碰到冰的鋼。',['長度','28 公分'],['繞繩','34 圈'],['繩子','舊了可以重繞']],
+['leather','提把','植鞣皮革','來自一只舊行李箱。拉開門的動作，和提起行李很像。',['長度','25 公分'],['固定','兩顆鋼釦'],['變化','顏色會逐年加深']],
+['wine','一杯','酒紅漆','整間屋子只需要一個，裝在最想讓人記得的那扇門。',['直徑','18.4 公分'],['漆面','亮光'],['中心','不鏽鋼圓芯']]];
+$('rail').innerHTML=lots.map((l,i)=>`<article class="lot"><figure><img src="img/${l[0]}.jpg" alt="${l[2]}門把「${l[1]}」" ${i>1?'loading="lazy"':''}></figure><div><b>${i+1}</b><h3>${l[1]}</h3><p>${l[2]}。${l[3]}</p><ul>${l.slice(4).map(f=>`<li><span>${f[0]}</span><span>${f[1]}</span></li>`).join('')}</ul></div></article>`).join('');
+const rail=$('rail'),cur=()=>Math.round(rail.scrollLeft/rail.clientWidth),go=d=>rail.scrollTo({left:(cur()+d)*rail.clientWidth,behavior:still?'auto':'smooth'});
+const pos=()=>{const n=cur();$('pos').textContent=`${n+1}／6`;$('prev').disabled=n<1;$('next').disabled=n>4};
+rail.addEventListener('scroll',pos,{passive:true});$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);pos();
+rail.addEventListener('keydown',e=>{if(rail.scrollWidth>rail.clientWidth+5){if(e.key=='ArrowRight'){e.preventDefault();go(1)}if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}}});
+const seen=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.2});document.querySelectorAll('.lot').forEach(e=>seen.observe(e));
+
+/* 門：53 張連續畫面 */
+const cv=$('door'),x=cv.getContext('2d'),N=53,fr=[...Array(N)].map((_,i)=>{const m=new Image;m.src=`img/h${String(i).padStart(2,'0')}.jpg`;return m});
+let at=0,ok=false,raf=0;
+const draw=()=>{if(!ok||!cv.clientWidth)return;const d=Math.min(devicePixelRatio||1,2),w=cv.width=cv.clientWidth*d,h=cv.height=cv.clientHeight*d,s=Math.max(w/1280,h/800),px=innerWidth<=760?.35:.5,X=(w-1280*s)*px,Y=(h-800*s)/2,i=Math.round(at);
+x.globalAlpha=1;x.drawImage(fr[i],X,Y,1280*s,800*s);};
+const play=(to,ms)=>{cancelAnimationFrame(raf);const a=at,t0=performance.now(),step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/ms)),e=p<.5?2*p*p:1-2*(1-p)**2;at=a+(to-a)*e;draw();if(p<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+Promise.all(fr.map(m=>m.decode())).then(()=>{ok=true;if(still){at=N-1;draw()}else{draw();setTimeout(()=>play(N-1,2800),700)}}).catch(()=>{});
+$('press').onclick=()=>still?0:play(at>N/2?0:N-1,at>N/2?1600:2800);
+new ResizeObserver(draw).observe(cv);
+
+/* 表單 */
+const now=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date),g=t=>p.find(o=>o.type==t).value;return !/Sat|Sun/.test(g('weekday'))&&+g('hour')>=10&&+g('hour')<18};
+const M={sent:'收到了，謝謝您。一個工作天內，由做門把的人回覆您。',off:'收到了。工坊現在休息，下一個工作天早上會先看您這封。',miss:'還差這一格，我們才知道怎麼回您。',bad:'剛剛沒有送成功，您寫的內容都還在。請再按一次，或直接打 (02) 5550-0123。'};
+$('f').onsubmit=e=>{e.preventDefault();const w=document.querySelector('[name=where]:checked'),t={who:$('who').value.trim()?'':'想知道怎麼稱呼您。',where:w?'':'選一個最接近的就好。',how:/\S+@\S+\.\S+|(\d[\s-]*){8,}/.test($('how').value)?'':M.miss};
+for(const k in t)$('e-'+k).textContent=t[k];const first=Object.keys(t).find(k=>t[k]);if(first){$('said').textContent='';$(first=='where'?'w1':first).focus();return}
+$('said').textContent=(now()?M.sent:M.off)+'（示範，未真的送出）';$('f').reset()};
+
+}
+</script>
+
+</body>
+</html>
