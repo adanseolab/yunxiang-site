@@ -68,17 +68,17 @@ noscript{position:fixed;z-index:20;inset:auto 0 0;background:#fff;color:#111;pad
 <div class="dock" id="dock" role="toolbar" aria-label="切換版型"><button id="bk" aria-label="回到展示間"><svg viewBox="0 0 316 198" aria-hidden="true" style="width:32px"><use href="#cloud"/></svg><span class="tx">展示間</span></button><span class="sep"></span><button class="mo" data-s="-1" aria-label="上一個版型">‹</button><span id="lys" style="display:contents"></span><button class="mo" data-s="1" aria-label="下一個版型">›</button><span class="sep"></span><button class="me" id="me" aria-expanded="false" aria-controls="pan">換顏色和照片</button><a class="ln" href="https://lin.ee/NQvnats" target="_blank" rel="noopener">LINE 詢問</a><button id="hd" aria-label="收起工具列"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button></div>
 <button class="show" id="sh" aria-label="打開工具列"><svg viewBox="0 0 316 198" aria-hidden="true"><use href="#cloud"/></svg></button>
 <div class="pan" id="pan" role="dialog" aria-label="換名稱、照片和顏色" hidden><h2>換名稱、照片和顏色</h2><label class="t" for="n2">公司名稱</label><input type="text" id="n2" maxlength="12" placeholder="最多 12 個字" autocomplete="off">
-<fieldset><legend>行業（照片和文字一起換）</legend><div class="sg" id="ind"><button data-i="eng">土木工程</button><button data-i="arch">建築設計</button><button data-i="hw">居家五金</button></div></fieldset>
+<fieldset><legend>行業（照片和文字一起換）</legend><div class="sg two" id="ind"><button data-i="food">食品</button><button data-i="eng">土木工程</button><button data-i="arch">建築設計</button><button data-i="hw">居家五金</button></div></fieldset>
 <fieldset><legend>品牌顏色</legend><div class="sw" id="sw"></div></fieldset>
 <fieldset class="dev"><legend>預覽畫面</legend><div class="sg two" id="dev"><button data-d="0">電腦</button><button data-d="1">手機</button></div></fieldset>
 <button class="cp" id="cp">複製這個樣子的連結</button><p class="nt">連結會記住版型、公司名稱和顏色，可以直接傳給對方看。照片與文字是示範內容。</p></div>
 <noscript>請開啟 JavaScript 才能切換版型，或直接看<a href="demo/layouts/">版型示範</a>。</noscript>
 <script>
 (function(){
-var L=[['full','滿版大景','照片鋪滿整個畫面，一次只講一件事。適合有好照片的工程、旅宿、景觀。'],['mag','雜誌編排','直排標題加上大量留白，慢慢看。適合設計公司、花藝、文化品牌。'],['type','大字報','公司名稱放到最大，一眼就記住。適合名稱好記、想快速被認出的店家。'],['grid','拼格','重點都在第一個畫面，不用找。適合服務項目多的公司。'],['rail','橫向展廊','往下捲，畫面往旁邊走，像逛展覽。適合產品和作品集。'],['deep','立體走廊','往下捲就往前走，照片迎面而來。適合想讓人停下來看的形象網站。']];
-var IND=['eng','arch','hw'],COL=[['','示範原色','linear-gradient(135deg,#F07818 33%,#1F5A45 33% 66%,#6B1A2C 66%)'],['#164A86','藍色'],['#1F6B4A','綠色'],['#F3961C','橘色'],['#B3202A','紅色'],['#16181B','黑色']];
+var L=[['full','滿版大景','照片鋪滿整個畫面，一次只講一件事。適合有好照片的食品、工程、旅宿。'],['mag','雜誌編排','直排標題加上大量留白，慢慢看。適合設計公司、花藝、文化品牌。'],['type','大字報','公司名稱放到最大，一眼就記住。適合名稱好記、想快速被認出的店家。'],['grid','拼格','重點都在第一個畫面，不用找。適合服務項目多的公司。'],['rail','橫向展廊','往下捲，畫面往旁邊走，像逛展覽。適合產品和作品集。'],['deep','立體走廊','往下捲就往前走，照片迎面而來。適合想讓人停下來看的形象網站。']];
+var IND=['food','eng','arch','hw'],COL=[['','示範原色','linear-gradient(135deg,#F07818 33%,#1F5A45 33% 66%,#6B1A2C 66%)'],['#164A86','藍色'],['#1F6B4A','綠色'],['#F3961C','橘色'],['#B3202A','紅色'],['#16181B','黑色']];
 var $=function(i){return document.getElementById(i)},B=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var S={t:'full',i:'eng',c:'',n:''},cur=0,pos=0,open=false,busy=false,seen=0,fr=null,dev=0;
+var S={t:'full',i:'eng',c:'',n:''},cur=0,pos=0,open=false,busy=false,seen=0,picked=0,TH={full:'food',mag:'arch',type:'hw',grid:'eng',rail:'hw',deep:'arch'},fr=null,dev=0;
 /* 建版型卡與工具列 */
 L.forEach(function(l,k){var li=document.createElement('li');li.innerHTML='<a href="demo/layouts/#t='+l[0]+'" draggable="false"><img src="img/style-'+l[0]+'.webp" width="100%" alt="'+l[1]+'版型畫面"><span>'+l[1]+'：'+l[2]+'</span></a>';$('ul').appendChild(li);
 li.firstChild.addEventListener('click',function(e){e.preventDefault();if(moved>6)return;var d=near(k);if(Math.abs(d)>.4)go(Math.round(pos)+Math.round(d));else enter()});
@@ -139,7 +139,7 @@ history.replaceState(null,'',open?hash():location.pathname+location.search)}
 function push(){try{fr.contentWindow.layoutSet({t:S.t,i:S.i,c:S.c,n:S.n})}catch(e){}}
 function set(o){for(var k in o)S[k]=o[k];if(open)push();sync()}
 function show(done){S.t=L[cur][0];if(!fr){fr=document.createElement('iframe');fr.title='版型預覽';fr.src='demo/layouts/'+hash();var ok=0,f=function(){if(!ok){ok=1;push();done()}};fr.onload=f;setTimeout(f,5000);$('view').appendChild(fr)}else{fr.title=L[cur][1]+'版型預覽';push();setTimeout(done,RM?0:180)}}
-function enter(){if(busy||open)return;var li=lis[cur];if(!RM&&li.animate)li.firstChild.animate([{transform:'none'},{transform:'scale('+(innerWidth<861?1.5:2.1)+')'}],{duration:900,easing:'cubic-bezier(.6,0,.8,.4)'});
+function enter(){if(busy||open)return;if(!picked)S.i=TH[L[cur][0]];var li=lis[cur];if(!RM&&li.animate)li.firstChild.animate([{transform:'none'},{transform:'scale('+(innerWidth<861?1.5:2.1)+')'}],{duration:900,easing:'cubic-bezier(.6,0,.8,.4)'});
 through(function(done){open=true;B.classList.add('in');show(function(){sync();done();fr.contentWindow.focus();if(!seen&&innerWidth>860){seen=1;setTimeout(function(){if(open)pan(true)},RM?50:800)}})})}
 function leave(){if(busy)return;pan(false);through(function(done){open=false;B.classList.remove('in','mini');sync();done();$('en').focus({preventScroll:true})})}
 function sw(k){if(busy||k===cur)return;through(function(done){var d=near(k);go(Math.round(tgt)+Math.round(k-cur));pos=tgt;show(function(){sync();done()})})}
@@ -147,10 +147,10 @@ $('bk').onclick=leave;[].forEach.call(document.querySelectorAll('[data-s]'),func
 $('hd').onclick=function(){pan(false);B.classList.add('mini');$('sh').focus()};$('sh').onclick=function(){B.classList.remove('mini');$('me').focus()};
 function pan(v){$('pan').hidden=!v;$('me').setAttribute('aria-expanded',v)}$('me').onclick=function(){pan($('pan').hidden);if(!$('pan').hidden&&innerWidth>860)$('n2').focus()};
 ['n1','n2'].forEach(function(i){$(i).oninput=function(){set({n:this.value.trim()})}});$('n1').onkeydown=function(e){if(e.key==='Enter'&&!e.isComposing)enter()};
-$('ind').onclick=function(e){var i=e.target.dataset.i;if(i)set({i:i})};$('dev').onclick=function(e){var d=e.target.dataset.d;if(d){dev=+d;sync()}};
+$('ind').onclick=function(e){var i=e.target.dataset.i;if(i){picked=1;set({i:i})}};$('dev').onclick=function(e){var d=e.target.dataset.d;if(d){dev=+d;sync()}};
 $('cp').onclick=function(){var b=this,x=location.origin+location.pathname+hash(),ok=function(){b.textContent='已複製，可以貼給客戶';setTimeout(function(){b.textContent='複製這個樣子的連結'},2400)},no=function(){prompt('請複製這個連結',x)};navigator.clipboard?navigator.clipboard.writeText(x).then(ok,no):no()};
 /* 從連結打開 */
-new URLSearchParams(location.hash.slice(1)).forEach(function(v,k){if(k=='n')S.n=v.slice(0,12);if(k=='c'&&/^#[0-9a-f]{6}$/i.test(v))S.c=v;if(k=='i'&&IND.indexOf(v)>=0)S.i=v;if(k=='t')L.forEach(function(l,j){if(l[0]===v){S.t=v;open=true;cur=j}})});
+new URLSearchParams(location.hash.slice(1)).forEach(function(v,k){if(k=='n')S.n=v.slice(0,12);if(k=='c'&&/^#[0-9a-f]{6}$/i.test(v))S.c=v;if(k=='i'&&IND.indexOf(v)>=0){S.i=v;picked=1}if(k=='t')L.forEach(function(l,j){if(l[0]===v){S.t=v;open=true;cur=j}})});
 var st=cur;cur=-1;go(st);pos=tgt;
 if(open){B.classList.add('in');busy=true;cv.style.zIndex=7;ct=1;show(function(){sync();ct=0;setTimeout(function(){busy=false;cv.style.zIndex=''},RM?30:700)})}else{sync();ct=0}
 lay();wake();
