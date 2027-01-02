@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五種網站選單示範：打開來比比看｜雲想數位行銷</title>
+<meta name="description" content="全螢幕、變形下拉、展開式、大字堆疊、右側面板，五種網站選單放在同一頁。點一下就能打開操作，看哪一種適合你的行業。">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/900.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/600.css">
+<style>
+:root{--e:cubic-bezier(.65,0,.1,1);--o:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;background:#0B2748;color:#fff;font:400 17px/1.6 "Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+.nb{white-space:nowrap}.se{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif}
+:focus-visible{outline:3px solid #F3961C;outline-offset:3px}
+.demo{display:flex;justify-content:space-between;gap:16px;padding:8px 24px;font-size:15px}.demo a{font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+/* 下方切換列 */
+.sw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 28px;align-items:center;padding:14px 24px 16px}
+.fit{font-size:17px;line-height:1.5}.fit b{display:block;font-weight:900;font-size:20px}
+.tabs{display:flex;gap:6px}.tabs button{min-height:52px;padding:0 20px;border-radius:12px;font-weight:700;white-space:nowrap;background:#16406F}
+.tabs [aria-pressed=true]{background:#F3961C;color:#0B2748;font-weight:900}@media(hover:hover){.tabs button:not([aria-pressed=true]):hover{background:#22568F}}
+/* 共用舞台 */
+.st{position:relative;overflow:hidden;height:100%;isolation:isolate}.home,.home>img{position:absolute;inset:0;width:100%}.home>img{height:100%;object-fit:cover}
+.home::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .45s;pointer-events:none}.open .home::after{opacity:.55}
+.hd{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px 32px}
+.br{font-weight:900;font-size:21px;min-height:48px;display:inline-flex;align-items:center}
+.tx{position:absolute;z-index:1;left:32px;right:32px;bottom:clamp(28px,6vh,64px)}.tx h2{font-size:clamp(40px,6.6vw,104px);line-height:1.15;font-weight:900;letter-spacing:-.02em;text-wrap:balance}.tx p{font-size:clamp(17px,1.5vw,21px);margin-top:14px}
+.ln>*{transition:opacity .3s,transform .4s var(--o),filter .3s;opacity:0;transform:translateY(12px);filter:blur(5px)}.open .ln>*{opacity:1;transform:none;filter:none;transition-delay:calc(.24s + var(--i,0)*45ms)}
+.x{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;font-weight:700}
+.x i{position:relative;width:18px;height:12px}.x i::before,.x i::after{content:"";position:absolute;left:0;width:100%;height:2px;background:currentColor;transition:transform .3s var(--e)}.x i::before{top:2px}.x i::after{bottom:2px}[aria-expanded=true].x i::before{transform:translateY(3px) rotate(45deg)}[aria-expanded=true].x i::after{transform:translateY(-3px) rotate(-45deg)}
+.pn{transition:clip-path .5s var(--e),visibility 0s .5s;visibility:hidden}.open .pn{visibility:visible;transition:clip-path .5s var(--e)}
+/* 1 全螢幕 */
+#full{color:#23301F}#full .home::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(transparent 40%,rgba(28,32,24,.72))}#full .tx{z-index:2;color:#fff}#full .tx h2{font-weight:600}
+#full .x{background:#CFDABF;border-radius:14px;padding:0 20px;min-width:112px}
+#full .pn{position:absolute;z-index:4;inset:0;background:#CFDABF;clip-path:inset(20px 32px calc(100% - 68px) calc(100% - 144px) round 14px);display:grid;grid-template-columns:3fr 3fr 4fr;gap:16px;padding:88px 32px 28px}
+#full.open .pn{clip-path:inset(0 0 0 0 round 0)}
+#full .ph{position:relative;overflow:hidden;border-radius:10px;min-height:0}#full .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform .9s var(--o)}#full.open .ph img{transform:none}
+#full .ri{display:flex;flex-direction:column;justify-content:space-between;padding-left:3vw;min-height:0}#full .ri a{display:block;font-size:clamp(28px,min(3.4vw,6.4vh),54px);line-height:1.5}
+@media(hover:hover){#full .ri a,#side .pn a{text-decoration:underline transparent;text-decoration-thickness:1px;text-underline-offset:.22em;transition:text-decoration-color .2s}#full .ri a:hover,#side .pn a:hover{text-decoration-color:currentColor}}
+/* 2 變形下拉 */
+#morph .home::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(24,10,4,.72),rgba(24,10,4,.1) 62%),linear-gradient(rgba(24,10,4,.7),transparent 26%)}#morph .tx{z-index:2;max-width:56%}#morph .hd{justify-content:flex-start;gap:36px}
+.cat{display:flex;gap:4px}.cat button{min-height:48px;padding:0 18px;font-weight:700;border-radius:8px;transition:background .2s,color .2s}.cat [aria-expanded=true]{background:#fff;color:#3A1509}
+.dd{position:absolute;z-index:4;top:78px;left:0;width:300px;height:0;background:#fff;color:#2B1209;border-radius:10px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.open .dd{opacity:1;visibility:visible;transition:opacity .2s}.open .dd.mv{transition:opacity .2s,left .32s var(--o),width .32s var(--o),height .32s var(--o)}
+.dd>div{position:absolute;left:0;top:0;width:max-content;padding:22px;opacity:0;visibility:hidden;transition:opacity .14s,visibility 0s .14s}.dd>.on{opacity:1;visibility:visible;transition:opacity .22s .1s}
+.dd a{display:block;padding:10px 12px;border-radius:8px;line-height:1.45}.dd b{display:block;font-size:19px;font-weight:900}.dd span{font-size:16px;color:#6B4A3C}@media(hover:hover){.dd a:hover{background:#F8EBDD}}
+.g4{display:grid;grid-template-columns:repeat(4,168px);gap:8px}.g2{display:grid;grid-template-columns:repeat(2,230px);gap:4px}.g1{width:280px}.g4 img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin-bottom:10px}
+/* 3 展開 */
+#expand{color:#0D3A2B}#expand .home::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(transparent 45%,rgba(6,38,28,.78))}#expand .tx{z-index:2;color:#fff}#expand.open .home::after{opacity:.18}
+.bar{position:absolute;z-index:4;top:20px;left:50%;translate:-50% 0;width:min(480px,calc(100% - 28px));background:#FFE14D;border-radius:12px;overflow:hidden;box-shadow:0 10px 36px rgba(6,38,28,.28)}
+.bar .r{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 20px}.bar .tel{margin-left:auto;font-weight:900;font-variant-numeric:tabular-nums}.bar .x{background:#0D3A2B;color:#fff;border-radius:8px;padding:0 18px}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--e),visibility 0s .45s}.open .fold{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--e)}.fold>div{overflow:hidden;min-height:0}
+.fold ul{padding:8px 20px 0}.fold li a{display:flex;justify-content:space-between;align-items:center;min-height:min(56px,8vh);font-size:clamp(21px,3.4vh,27px);font-weight:900;border-bottom:2px solid transparent;transition:border-color .2s}@media(hover:hover){.fold li a:hover{border-color:#0D3A2B}}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px}.ask p{background:#FFF3B0;border-radius:8px;padding:12px 14px;line-height:1.4}.ask b{display:block;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+/* 4 堆疊 */
+#stack{background:#4A3022;color:#F1ECE2}#stack .home{transition:transform .65s var(--e),opacity .3s .35s;background:#1C1411}#stack.open .home{transform:scale(.05);opacity:0}#stack .home::after{display:none}#stack .home::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(transparent 30%,rgba(28,20,17,.88)),linear-gradient(90deg,rgba(28,20,17,.5),transparent 45%)}#stack .tx{z-index:2}#stack .tx h2{font-weight:400}
+#stack .x{background:#1C1411;border-radius:99px;padding:0 22px}
+.big{position:absolute;z-index:2;inset:80px 20px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;visibility:hidden;transition:visibility 0s .3s}.open .big{visibility:visible;transition:none}
+.big a{font-size:clamp(52px,min(11.5vw,17vh),168px);line-height:1.22;letter-spacing:.04em;white-space:nowrap}.open .big.ln>*{transition-delay:calc(.34s + var(--i)*70ms)}
+.big a span{transition:opacity .25s}.big a>span{display:flex}.big em{font-style:normal;display:block;overflow:hidden;height:1.22em}.big em i{font-style:normal;display:block;transition:transform .45s var(--e);transition-delay:calc(var(--k)*50ms)}.big em i::after{content:attr(data-c);display:block}
+.big a:focus-visible i{transform:translateY(-50%)}.big:has(a:focus-visible) a:not(:focus-visible)>span{opacity:.32}@media(hover:hover){.big a:hover i{transform:translateY(-50%)}.big:has(a:hover) a:not(:hover)>span{opacity:.32}}
+.big p{margin-top:2.5vh}
+/* 5 右側 */
+#side .home>img{transition:opacity .6s;opacity:0}#side .home>img.on{opacity:1}#side .home::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(transparent 45%,rgba(7,28,25,.82))}#side .tx{z-index:2}#side .tx h2{font-weight:600}#side .home::after{z-index:1}
+#side .x{background:#F5EFE4;color:#12302A;padding:0 20px;min-width:112px}
+#side .pn{position:absolute;z-index:4;top:0;right:0;bottom:0;width:max(340px,29%);background:#F5EFE4;color:#12302A;padding:104px 36px 32px;display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(20px 32px calc(100% - 68px) calc(100% - 144px))}#side.open .pn{clip-path:inset(0)}
+#side .pn a{display:block;font-size:clamp(25px,4.4vh,36px);line-height:1.6}#side .pn .sm{font-size:17px;line-height:44px}.h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1000px){.sw{grid-template-columns:minmax(0,1fr)}.tabs button{flex:1;padding:0 6px}}
+@media(max-width:700px){
+.demo{padding:7px 14px;font-size:14px}.sw{padding:10px 14px 14px;gap:10px}.fit{font-size:15px;min-height:4.6em}.fit b{font-size:18px}.tabs{gap:5px}.tabs button{font-size:16px;padding:0;min-height:50px}.tabs s{display:none}
+.hd{padding:14px}.tx{left:18px;right:18px}.tx h2{font-size:clamp(38px,12vw,60px)}#morph .tx{max-width:none}
+#full .pn{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:76px 18px 18px;clip-path:inset(14px 14px calc(100% - 62px) calc(100% - 126px) round 14px)}#full .ri{grid-column:1/-1;grid-row:2;padding:0;gap:10px}#full .ri a{font-size:clamp(24px,4.6vh,32px)}
+#morph .hd{flex-wrap:wrap;gap:0}#morph .br{width:100%}.cat{width:100%;margin:0 -6px}.cat button{padding:0;flex:1;font-size:16px}.dd{top:114px}.dd>div{padding:12px;width:calc(100vw - 28px)}.g4,.g2{grid-template-columns:1fr 1fr;gap:4px}.g1{width:auto}.g4 img{margin-bottom:6px;aspect-ratio:16/9}.dd a{padding:8px}.dd span{display:none}.dd b{font-size:17px}
+.bar{top:14px}.bar .r{padding-left:14px;gap:10px}.bar .br{font-size:18px}.bar .tel{font-size:16px}.bar .x{padding:0 14px}.ask{padding:12px}.ask p{padding:10px 12px;font-size:15px}.ask b{font-size:17px}
+.big{inset:70px 10px 10px}.big a{font-size:clamp(50px,min(19vw,14vh),110px)}
+#side .br{transition:opacity .2s}#side.open .br{opacity:0;pointer-events:none}#side .pn{width:78%;padding:88px 26px 24px;clip-path:inset(14px 14px calc(100% - 62px) calc(100% - 126px))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;transition-delay:0s!important}}
+</style></head><body>
+<div class="demo"><span>示範作品，公司與電話都是虛構的</span><a href="/cases.html">回雲想案例</a></div>
+<main><h1 class="h1">五種網站選單示範</h1>
+<section class="st" id="full" aria-label="全螢幕選單" hidden><div class="home"><img src="../layouts/img/room-hero.webp" alt="陽光灑進客廳的室內設計"><div class="tx"><h2 class="se" data-h="把光線，留給每天回家的人。">把光線，留給每天回家的人。</h2><p>晴室設計，住宅與老屋翻新</p></div></div>
+<div class="hd"><a class="br se" href="#home" data-home>晴室設計</a><button class="x" aria-expanded="false" aria-controls="p1"><span>選單</span><i></i></button></div>
+<div class="pn" id="p1"><div class="ph"><img src="../layouts/img/room-window.webp" alt="窗邊的客廳"></div><div class="ph"><img src="img/room-new.webp" alt="從玄關看進客廳"></div><div class="ri"><nav class="ln se"><a href="#p">作品</a><a href="#p">設計流程</a><a href="#p">費用說明</a><a href="#p">關於設計師</a><a href="#p">預約丈量</a></nav><p>台北市信義區<br>週一到週六，先預約再過來</p></div></div></section>
+
+<section class="st" id="morph" aria-label="變形下拉選單" hidden><div class="home"><img src="../layouts/img/food-hero.webp" alt="剛煎好的醃漬雞腿排"><div class="tx"><h2 data-h="開店前，醃好的肉先到。">開店前，醃好的肉先到。</h2><p>晨灶食品，餐廳與早餐店的肉品代工</p></div></div>
+<div class="hd"><a class="br" href="#home" data-home>晨灶食品</a><nav class="cat"><button aria-expanded="false" aria-controls="dd">產品</button><button aria-expanded="false" aria-controls="dd">代工</button><button aria-expanded="false" aria-controls="dd">工廠</button><button aria-expanded="false" aria-controls="dd">訂購</button></nav></div>
+<div class="dd" id="dd"><div><div class="g4"><a href="#p"><img src="../layouts/img/food-raw.webp" alt=""><b>生鮮雞腿</b><span>去骨、切塊、分級</span></a><a href="#p"><img src="../layouts/img/food-mix.webp" alt=""><b>醃漬肉品</b><span>五種固定口味</span></a><a href="#p"><img src="../layouts/img/food-pack.webp" alt=""><b>小包裝</b><span>一包剛好一份</span></a><a href="#p"><img src="../layouts/img/food-truck.webp" alt=""><b>冷凍配送</b><span>每週固定到貨</span></a></div></div>
+<div><div class="g2"><a href="#p"><b>照你的配方醃</b><span>先試做，再談數量</span></a><a href="#p"><b>幫你調口味</b><span>從三種基底開始改</span></a><a href="#p"><b>分切與包裝</b><span>重量、形狀都能指定</span></a><a href="#p"><b>貼自己的標籤</b><span>標示內容一起確認</span></a></div></div>
+<div><div class="g1"><a href="#p"><b>生產環境</b><span>看分切、醃漬和包裝區</span></a><a href="#p"><b>溫度怎麼控制</b><span>從進貨到上車</span></a><a href="#p"><b>預約參觀</b><span>平日下午，請先約</span></a></div></div>
+<div><div class="g2"><a href="#p"><b>第一次訂購</b><span>最低數量與試吃包</span></a><a href="#p"><b>配送地區</b><span>北北基與桃園</span></a></div></div></div></section>
+
+<section class="st" id="expand" aria-label="展開式選單" hidden><div class="home"><img src="../layouts/img/clean-glass.webp" alt="用刮刀清潔大片玻璃窗" style="object-position:50% 40%"><div class="tx"><h2 data-h="窗戶亮了，家就亮了。">窗戶亮了，家就亮了。</h2><p>亮窗清潔，居家、裝潢後與退租清潔</p></div></div>
+<div class="bar"><div class="r"><a class="br" href="#home" data-home>亮窗清潔</a><span class="tel">02-0000-0000</span><button class="x" aria-expanded="false" aria-controls="p3"><span>選單</span><i></i></button></div>
+<div class="fold" id="p3"><div><ul class="ln"><li><a href="#p">居家清潔</a></li><li><a href="#p">裝潢後清潔</a></li><li><a href="#p">退租清潔</a></li><li><a href="#p">價目表</a></li><li><a href="#p">常見問題</a></li></ul><div class="ask"><p>打電話問時間<b>02-0000-0000</b></p><p>LINE 傳照片估價<b>@demo</b></p></div></div></div></div></section>
+
+<section class="st" id="stack" aria-label="大字堆疊選單" hidden><div class="home"><img src="../../img/zhishou-door.jpg" alt="胡桃木門與不鏽鋼門把"><div class="tx"><h2 class="se" data-h="進門之前，手先知道。">進門之前，手先知道。</h2><p>執手門把工坊</p></div></div>
+<div class="hd"><a class="br se" href="#home" data-home>執手</a><button class="x" aria-expanded="false" aria-controls="p4"><span>選單</span><i></i></button></div>
+<nav class="big ln se" id="p4"><a href="#p">門把</a><a href="#p">工坊</a><a href="#p">預約</a><p>週二到週六，來摸摸看再決定</p></nav></section>
+
+<section class="st" id="side" aria-label="右側面板選單" hidden><div class="home"><img class="on" src="img/l-night.webp" alt="入夜亮燈的新大樓，3D 示意"><img src="img/l-new.webp" alt="白天的新大樓與老街廓，3D 示意"><img src="img/wall-new.webp" alt="大樓外牆與陽台，3D 示意"><img src="img/room-new.webp" alt="新家的客廳，3D 示意"><div class="tx"><h2 class="se" data-h="老街角，亮起新的燈。">老街角，亮起新的燈。</h2><p>街角建設，老屋重建與住宅</p></div></div>
+<div class="hd"><a class="br se" href="#home" data-home>街角建設</a><button class="x" aria-expanded="false" aria-controls="p5"><span>選單</span><i></i></button></div>
+<div class="pn" id="p5"><nav class="ln se"><a href="#p" data-p="1">完工作品</a><a href="#p" data-p="2">建築設計</a><a href="#p" data-p="3">室內空間</a><a href="#p" data-p="0">重建流程</a></nav><div class="ln"><a class="sm" href="#p" data-p="0">常見問題</a><a class="sm" href="#p" data-p="0">聯絡我們</a></div></div></section>
+</main>
+<div class="sw"><p class="fit" aria-live="polite"><b></b><span></span></p><div class="tabs" role="group" aria-label="切換選單樣式"><button data-t="full">全螢幕</button><button data-t="morph">變形<s style="text-decoration:none">下拉</s></button><button data-t="expand">展開<s style="text-decoration:none">式</s></button><button data-t="stack">大字</button><button data-t="side">右側<s style="text-decoration:none">面板</s></button></div></div>
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var F={full:['全螢幕選單','適合室內設計、建材、攝影。照片多，就讓選單也拿來放照片。'],morph:['變形下拉選單','適合工廠、食品、設備商。分類再多，都在同一個框裡看完。'],expand:['展開式選單','適合清潔、維修、搬家。電話一直看得到，打開還有 LINE。'],stack:['大字堆疊選單','適合只有三到五頁的品牌網站。頁面多的公司不建議用。'],side:['右側面板選單','適合建設、民宿、餐廳。選單打開，還看得到原本的畫面。']};
+var cur,timers=[],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function stop(){timers.forEach(clearTimeout);timers=[]}
+function wait(f,ms){timers.push(setTimeout(f,ms))}
+$$('.ln').forEach(function(n){[].forEach.call(n.children,function(c,i){c.style.setProperty('--i',i)})});
+$$('.big a').forEach(function(a){var t=a.textContent;a.setAttribute('aria-label',t);a.innerHTML='<span aria-hidden="true">'+t.split('').map(function(c,i){return'<em><i data-c="'+c+'" style="--k:'+i+'">'+c+'</i></em>'}).join('')+'</span>'});
+function set(s,on){s.classList.toggle('open',on);var b=$('.x',s);if(b){b.setAttribute('aria-expanded',on);$('span',b).textContent=on?'關閉':'選單'}if(!on&&s.id==='morph')$$('.cat button').forEach(function(c){c.setAttribute('aria-expanded',false)})}
+function head(h){h.innerHTML=h.dataset.h.replace(/[^，]+，?/g,'<span class="nb">$&</span>')}
+function photo(n){$$('#side .home>img').forEach(function(im,i){im.classList.toggle('on',i===+n)})}
+/* 變形下拉：同一個框改變位置和大小 */
+var st=$('#morph'),dd=$('.dd'),cats=$$('.cat button'),ps=[].slice.call(dd.children),at=-1,lt;
+function cat(i){clearTimeout(lt);var was=st.classList.contains('open');at=i;ps.forEach(function(p,k){p.classList.toggle('on',k===i);p.inert=k!==i});
+ var p=ps[i],W=st.clientWidth,m=W<=700?14:32,w=p.offsetWidth,l=W<=700?m:Math.min(cats[i].getBoundingClientRect().left-st.getBoundingClientRect().left,W-w-m);
+ dd.classList.toggle('mv',was);dd.style.left=l+'px';dd.style.width=w+'px';dd.style.height=p.offsetHeight+'px';
+ cats.forEach(function(c,k){c.setAttribute('aria-expanded',k===i)});st.classList.add('open')}
+cats.forEach(function(c,i){var mouse=false;
+ c.addEventListener('pointerenter',function(e){mouse=e.pointerType==='mouse';if(mouse){stop();cat(i)}});
+ c.addEventListener('click',function(e){stop();if(st.classList.contains('open')&&at===i&&!(mouse&&e.detail))set(st,false);else cat(i)})});
+function leave(e){if(e.pointerType==='mouse')lt=setTimeout(function(){set(st,false)},220)}
+$('.cat').addEventListener('pointerleave',leave);dd.addEventListener('pointerleave',leave);dd.addEventListener('pointerenter',function(){clearTimeout(lt)});
+addEventListener('resize',function(){if(st.classList.contains('open'))cat(at)});
+/* 開關、連結 */
+$$('.x').forEach(function(b){b.addEventListener('click',function(){stop();var s=b.closest('.st');set(s,!s.classList.contains('open'))})});
+$$('.st').forEach(function(s){
+ s.addEventListener('click',function(e){var a=e.target.closest('a');
+  if(a){e.preventDefault();stop();var h=$('.tx h2',s),b=$('b',a);if(a.hasAttribute('data-home'))head(h);else h.textContent=b?b.textContent:a.getAttribute('aria-label')||a.textContent;if(s.id==='side')photo(a.dataset.p||0);set(s,false);var x=$('.x',s);if(x)x.focus({preventScroll:true})}
+  else if(e.target.closest('.home')){stop();set(s,false)}})});
+$$('#side [data-p]').forEach(function(a){a.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')photo(a.dataset.p)});a.addEventListener('focus',function(){photo(a.dataset.p)})});
+addEventListener('keydown',function(e){if(e.key==='Escape'){stop();var s=$('#'+cur);if(s.classList.contains('open')){var f=s.id==='morph'?cats[at]:$('.x',s);set(s,false);f.focus()}}});
+function show(k,now){stop();if(!F[k])k='expand';cur=k;
+ $$('.st').forEach(function(s){set(s,false);s.hidden=s.id!==k;var h=$('.tx h2',s);head(h)});photo(0);
+ $$('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===k)});$('.fit b').textContent=F[k][0];$('.fit span').textContent=F[k][1];
+ if(calm)return;
+ if(k==='morph'){wait(function(){cat(0)},now);wait(function(){cat(1)},now+1500);wait(function(){cat(2)},now+2700);wait(function(){cat(0)},now+3900)}
+ else wait(function(){set($('#'+k),true)},now)}
+$$('.tabs button').forEach(function(b){b.addEventListener('click',function(){history.replaceState(null,'','#'+b.dataset.t);show(b.dataset.t,500)})});
+addEventListener('hashchange',function(){show(location.hash.slice(1),500)});
+show(location.hash.slice(1),900);
+})();
+</script></body></html>
