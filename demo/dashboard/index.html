@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; connect-src 'none'">
+<title>老闆看板示範：每天早上看一頁就好｜雲想數位行銷</title>
+<meta name="description" content="小型企業的營運看板示範。今天先做的三件事、本週會收到的錢、逾期帳款和等回覆的客戶，都在同一頁。放入 CSV 就能試用。">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/900.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/700.css">
+<style>
+/* ===== 可以改：品牌顏色。--act 是按鈕色 ===== */
+:root{--bg:#DCE5E9;--card:#fff;--ink:#0F222C;--mut:#48606C;--line:#C3D0D6;--act:#0B57C9;--act-t:#fff;
+--red:#C0261C;--amb:#F2AE1C;--amb-t:#2B1D00;--grn:#1B7A4B;--soft:#EEF3F5}
+.night{--bg:#0E1D26;--card:#182D39;--ink:#F2F7F9;--mut:#A9BEC8;--line:#35505E;--act:#7DB4FF;--act-t:#0A1A2C;--red:#FF8A7E;--grn:#6FD6A0;--soft:#213947}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;transition:background .5s,color .5s}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}button,input{font:inherit;color:inherit}a{color:inherit}
+.n{font-family:"Barlow Semi Condensed","Noto Sans TC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.nb{white-space:nowrap}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.demo{background:#0B2748;color:#fff;font-size:15px}.demo div{max-width:1320px;margin:auto;padding:8px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.demo a{font-weight:700}
+.app{max-width:1320px;margin:auto;padding:22px 24px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:28px;font-weight:900;line-height:1.25}.top h1 small{display:block;font-size:17px;font-weight:400;color:var(--mut)}
+.sw{display:flex;background:var(--card);border-radius:14px;padding:5px}.sw button{border:0;background:none;min-height:50px;padding:0 26px;border-radius:10px;font-weight:900;font-size:19px;cursor:pointer}.sw [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.g{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:18px}
+.box{background:var(--card);border-radius:18px;padding:24px 26px;transition:background .5s}
+.box h2{font-size:22px;font-weight:900;line-height:1.3}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}.hd .n{font-size:30px;line-height:1}
+/* 三件事 */
+.todo li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}.todo li:first-child{border-top:0}
+.lt{display:grid;place-items:center;min-width:92px;min-height:44px;border-radius:10px;font-weight:900;font-size:18px;line-height:1;padding:0 10px;white-space:nowrap}
+.r .lt{background:#C0261C;color:#fff}.a .lt{background:var(--amb);color:var(--amb-t)}.ok .lt{background:#1B7A4B;color:#fff}
+.todo b{display:block;font-size:clamp(23px,2.2vw,30px);font-weight:900;line-height:1.3}.todo span{color:var(--mut)}
+.do{border:2px solid var(--act);background:none;color:var(--act);border-radius:12px;min-height:56px;padding:0 20px;font-weight:900;font-size:18px;cursor:pointer;white-space:nowrap}
+.do:active,.pri:active{transform:scale(.97)}@media(hover:hover){.do:hover{background:var(--act);color:var(--act-t)}}
+.done b{text-decoration:line-through;text-decoration-thickness:3px;opacity:.6}.done .do{background:var(--grn);border-color:var(--grn);color:var(--card)}
+.pri{border:0;background:var(--act);color:var(--act-t);border-radius:12px;min-height:54px;padding:0 24px;font-weight:900;font-size:18px;cursor:pointer}
+.calm{font-weight:700;padding-top:16px;border-top:1px solid var(--line)}
+/* 右邊數字 */
+.side{display:grid;gap:18px;grid-template-rows:1fr auto}.big{font-size:clamp(58px,6.6vw,88px);line-height:1;margin:8px 0 6px}.big small{font-size:.45em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two .box{padding:20px 22px}.two .n{font-size:60px;line-height:1.05}.two h2{font-size:19px}.two p:not(.n){font-size:16px;color:var(--mut);line-height:1.5}
+.mut{color:var(--mut)}.late{color:var(--red);font-weight:700}
+.tr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;margin-top:22px}.tr div{display:grid;align-content:end;height:100%;text-align:center;font-size:15px;line-height:1.3}.tr i{display:block;background:var(--line);border-radius:6px 6px 0 0;margin-bottom:4px}.tr div:last-child i{background:var(--act)}
+/* 清單 */
+.row2{margin-top:18px}.jobs li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:baseline}.jobs li:first-child{border:0}.jobs .n{font-size:22px}.jobs strong{font-weight:700}
+.due button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;text-align:left;border:2px solid transparent;border-top:1px solid var(--line);background:none;padding:14px 10px;cursor:pointer;border-radius:0}.due [aria-pressed=true]{border:2px solid var(--act);border-radius:12px;background:var(--soft)}
+.due b{font-size:20px}.due .n{font-size:28px;line-height:1.2}.due span{font-size:16px;color:var(--mut)}.due .late{color:var(--red)}
+.pay{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:30px;margin-top:10px}
+.tone{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tone button{border:2px solid var(--line);background:none;border-radius:10px;min-height:48px;padding:0 20px;font-weight:700;cursor:pointer}.tone [aria-pressed=true]{border-color:var(--act);color:var(--act);font-weight:900}
+.msg{background:var(--soft);border-radius:12px;padding:20px 22px;font-size:19px;line-height:1.75;white-space:pre-line;min-height:190px}.ac{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}.help{margin-top:14px;font-weight:700}
+/* 放資料 */
+.data{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:30px}.data.over{outline:4px dashed var(--act);outline-offset:-8px}.bs{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.data label.pri{display:inline-flex;align-items:center}.data input[type=file]{position:absolute;opacity:0;width:1px;height:1px}label:has(:focus-visible){outline:3px solid var(--act);outline-offset:3px}
+#log{font-weight:700}#log li{padding:8px 0;border-top:1px solid var(--line)}#log li:first-child{border:0}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{white-space:nowrap}
+.cta{background:#F3961C;color:#0B2748;margin-top:18px;border-radius:18px;padding:30px 26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.cta h2{font-size:clamp(25px,2.8vw,36px);font-weight:900;line-height:1.3}.cta a{background:#0B2748;color:#fff;font-weight:900;text-decoration:none;border-radius:12px;padding:16px 26px}
+dialog{border:0;border-radius:18px;background:#fff;color:#0F222C;max-width:min(680px,92vw);padding:30px 32px;max-height:88vh;overflow:auto}dialog::backdrop{background:rgba(8,20,28,.7)}dialog h2{font-size:30px;font-weight:900;line-height:1.3}dialog h3{font-size:21px;font-weight:900;margin:20px 0 6px}dialog ol{list-style:decimal;padding-left:1.3em}dialog ul{list-style:disc;padding-left:1.2em}dialog .bs button{--act:#0B57C9;--act-t:#fff}
+@media(max-width:900px){.g,.pay,.data{grid-template-columns:minmax(0,1fr)}.pay,.data{gap:20px}}
+@media(max-width:600px){.app{padding:16px 14px 30px}.demo div{padding:8px 14px}.box{padding:20px 18px}.top h1{font-size:24px}.sw{width:100%}.sw button{flex:1}
+.todo li{grid-template-columns:minmax(0,1fr)}.lt{justify-self:start;min-height:38px}.todo .do{width:100%;margin-top:8px}.two{gap:12px}.two .box{padding:18px 16px}.two .n{font-size:52px}.jobs li{grid-template-columns:50px minmax(0,1fr) auto}.big{font-size:66px}}
+@media print{body>*:not(dialog){display:none}dialog{position:static;max-width:none;max-height:none}dialog .bs{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="demo"><div><span>示範看板，店名、金額和客戶都是虛構的</span><a href="/cases.html#tools">回雲想案例</a></div></div>
+<main class="app">
+<div class="top"><h1>巷口水電行<small id="date"></small></h1><div class="sw" role="group" aria-label="切換早上或晚上"><button type="button" data-v="am" aria-pressed="true">早上開門</button><button type="button" data-v="pm" aria-pressed="false">晚上收工</button></div></div>
+<div class="g"><section class="box"><div class="hd"><h2 id="t1"></h2><span class="n" id="cnt" aria-live="polite"></span></div><ul class="todo" id="todo"></ul><p class="calm" id="calm"></p></section>
+<div class="side"><section class="box"><h2 id="t2"></h2><p class="big n" id="money"></p><p id="moneyp"></p></section>
+<div class="two"><section class="box"><h2>進行中</h2><p class="n" id="nj"></p><p id="njp"></p></section><section class="box"><h2>等你回覆</h2><p class="n" id="nr"></p><p id="nrp"></p></section></div></div></div>
+<div class="g row2"><section class="box"><h2 id="t3"></h2><ul class="jobs" id="jobs"></ul></section>
+<section class="box"><h2 id="trt"></h2><div class="tr" id="tr"></div></section></div>
+<section class="box row2"><h2>還沒收到的錢</h2><p class="mut">點一筆，看建議怎麼說。看板只給建議，訊息由你自己發。</p><div class="pay"><div class="due" id="due"></div><div id="payr"><div class="tone" id="tone" role="group" aria-label="訊息語氣"></div><p class="msg" id="msg"></p><div class="ac"><button class="pri" type="button" id="copy">複製訊息</button><span id="next" class="mut"></span></div><p class="help" id="help"></p></div></div></section>
+<section class="box row2 data" id="drop"><div><h2>換成你自己的資料</h2><p class="mut">先下載範例表格，用 Excel 改成自己的內容，再放進來。檔案只在這台裝置上讀取，不會上傳，重新整理就清掉。客戶請用編號，不要放姓名和電話。</p><div class="bs"><label class="pri">放入 CSV<input type="file" id="file" accept=".csv,text/csv"></label><button class="do" type="button" id="dl">下載範例表格</button><button class="do" type="button" id="reset" hidden>回到範例資料</button></div></div>
+<div><ul id="log" aria-live="polite"></ul><table id="how"><tr><th>紅燈：現在做</th><td id="h1"></td></tr><tr><th>黃燈：今天看</th><td id="h2"></td></tr><tr><th>不亮燈</th><td>照約定付款的分期客戶，不當成欠款催。</td></tr></table></div></section>
+<div class="bs"><button class="do" type="button" id="away">我不在時，給代班的人看</button></div>
+<section class="cta"><h2><span class="nb">你每天早上</span><span class="nb">最先擔心哪件事？</span></h2><a href="https://lin.ee/NQvnats">用 LINE 聊聊你的看板</a></section>
+</main>
+<dialog id="guide" aria-labelledby="gt"><h2 id="gt">我不在的時候</h2><h3>每天照順序做</h3><ol id="gl"></ol><h3>你可以自己決定</h3><ul><li>改約時間，只要客人同意。</li><li>補庫存，照上次的數量叫貨。</li><li>發第一種「友善」的付款提醒。</li></ul><h3>這些要打給我</h3><ul><li>有人受傷、漏電，或漏水停不下來。</li><li>客人要退錢，或要求打折。</li><li>要發「堅定」的付款訊息之前。</li></ul><div class="bs"><button class="pri" type="button" id="print">印出來</button><button class="do" type="button" id="close">關閉</button></div></dialog>
+<script>
+/* ===== 可以改：店裡的規則 ===== */
+var RULE={
+  billRed:30,   // 帳單逾期幾天亮紅燈
+  billAmber:10, // 帳單逾期幾天亮黃燈
+  replyRed:3,   // 客戶等幾天沒回亮紅燈
+  replyAmber:1, // 客戶等幾天沒回亮黃燈
+  maxRed:2,     // 畫面上最多幾個紅燈，太多就沒人信
+  helpDays:60   // 逾期幾天建議找人協助
+};
+/* ===== 以下是程式，不用改 ===== */
+var $=function(i){return document.getElementById(i)},DAY=864e5,now=new Date(),T=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+function add(n){return new Date(T.getFullYear(),T.getMonth(),T.getDate()+n)}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function diff(d){return Math.round((T-d)/DAY)}
+function md(d){return(d.getMonth()+1)+'/'+d.getDate()}
+function m(n){return'$'+Math.round(n).toLocaleString('en-US')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var HEAD=['類別','編號','內容','數字','日期','狀態','上次聯絡'];
+var OK={'工作':['未開始','進行中','完成'],'帳單':['未收','分期','已收'],'回覆':['等回覆','已回'],'庫存':['足夠','快沒了','缺貨'],'收款':['']};
+function sample(){var mon=-((T.getDay()+6)%7);return[
+['工作','J118','浴室漏水檢修',4800,0,'進行中',''],['工作','J119','更換配電箱',12500,0,'未開始',''],['工作','J120','廚房水龍頭更換',1800,1,'未開始',''],['工作','J121','熱水器安裝',9600,2,'未開始',''],['工作','J122','店面燈具線路',15800,4,'未開始',''],
+['帳單','B087','店面線路重拉',18600,-34,'未收',-12],['帳單','B092','馬桶更換',6200,-14,'未收',-7],['帳單','B095','抽水馬達',8400,3,'未收',''],['帳單','B079','頂樓水管更新',24000,-20,'分期',-3],
+['回覆','C231','問冷熱水管換新報價','',-3,'等回覆',''],['回覆','C234','想改約週末','',-1,'等回覆',''],['回覆','C235','問到府檢查費用','',0,'等回覆',''],
+['庫存','S04','4 分止水閥',2,0,'快沒了',''],['庫存','S11','電火布',26,0,'足夠',''],
+['收款','W1','三週前',48200,mon-21,'',''],['收款','W2','兩週前',53600,mon-14,'',''],['收款','W3','上週',45900,mon-7,'',''],['收款','W4','本週',57400,mon,'','']]
+.map(function(r){r=r.slice();r[4]=iso(add(r[4]));if(r[6]!=='')r[6]=iso(add(r[6]));return r})}
+function toCSV(a){return'\ufeff'+[HEAD].concat(a).map(function(r){return r.map(function(c){c=String(c);return/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\r\n')}
+function cells(t){ // 讀 CSV，記住每一列在檔案的第幾行
+  var out=[],r=[],c='',q=false,line=1,st=1;t=t.replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');
+  for(var i=0;i<t.length;i++){var x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else{if(x==='\n')line++;c+=x}}
+    else if(x==='"')q=true;else if(x===','){r.push(c);c=''}else if(x==='\n'){r.push(c);out.push({l:st,r:r});r=[];c='';line++;st=line}else c+=x}
+  if(c||r.length){r.push(c);out.push({l:st,r:r})}
+  return out.filter(function(o){return o.r.some(function(v){return v.trim()})})}
+function date(s){var k=/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/.exec(s);if(!k)return null;var d=new Date(+k[1],k[2]-1,+k[3]);return d.getMonth()==k[2]-1&&d.getDate()==+k[3]?d:null}
+function parse(t){var a=cells(t),err=[],rows=[];
+  if(!a.length)return{err:['檔案是空的。請先下載範例表格。'],rows:[]};
+  var h=a[0].r.map(function(x){return x.trim()}),miss=HEAD.filter(function(x){return h.indexOf(x)<0});
+  if(miss.length)return{err:['第 1 行少了欄位：'+miss.join('、')+'。標題請照範例表格，不要改名。'],rows:[]};
+  a.slice(1).forEach(function(o){var v={};HEAD.forEach(function(k){v[k]=(o.r[h.indexOf(k)]||'').trim()});var p='第 '+o.l+' 行：';
+    if(!OK[v['類別']])return err.push(p+'類別「'+v['類別']+'」看不懂，只能填 '+Object.keys(OK).join('、')+'。');
+    if(v['類別']!=='收款'&&OK[v['類別']].indexOf(v['狀態'])<0)return err.push(p+'狀態「'+v['狀態']+'」看不懂，'+v['類別']+'只能填 '+OK[v['類別']].join('、')+'。');
+    var d=date(v['日期']);if(!d)return err.push(p+'日期「'+v['日期']+'」看不懂，請寫成 2027-01-15。');
+    var s=v['數字'].replace(/[,$\s]/g,''),n=s===''?0:Number(s);if(!isFinite(n)||n<0||(s===''&&v['類別']!=='回覆'))return err.push(p+'數字「'+v['數字']+'」看不懂，請只填數字。');
+    var c=v['上次聯絡']?date(v['上次聯絡']):null;if(v['上次聯絡']&&!c)return err.push(p+'上次聯絡「'+v['上次聯絡']+'」看不懂，請寫成 2027-01-15，或留空白。');
+    rows.push({k:v['類別'],id:v['編號'],t:v['內容'],n:n,d:d,s:v['狀態'],c:c})});
+  return{err:err,rows:rows}}
+var D=[],done={},view='am',sel=null,tone=0,acts=[];
+function of(k,f){return D.filter(function(r){return r.k===k&&(!f||f(r))})}
+function late(){return of('帳單',function(r){return r.s==='未收'&&diff(r.d)>0}).sort(function(a,b){return a.d-b.d})}
+function decide(){var L=[];function p(lv,w,r,b,why){L.push({lv:lv,w:w,id:r.k+r.id,b:b,why:why})}
+  late().forEach(function(r){var x=diff(r.d);if(x>=RULE.billAmber)p(x>=RULE.billRed?2:1,x+50,r,'提醒 '+r.id+' 付款 '+m(r.n),'逾期 '+x+' 天'+(r.c?'，上次 '+md(r.c)+' 聯絡':'，還沒聯絡過'))});
+  of('回覆',function(r){return r.s==='等回覆'}).forEach(function(r){var x=diff(r.d);if(x>=RULE.replyAmber)p(x>=RULE.replyRed?2:1,x*12+20,r,'回覆 '+r.id,r.t+'，等了 '+x+' 天')});
+  of('工作',function(r){return r.s!=='完成'&&diff(r.d)>0}).forEach(function(r){p(2,diff(r.d)*20+60,r,'處理 '+r.id+' '+r.t,'答應的日期過了 '+diff(r.d)+' 天')});
+  of('庫存',function(r){return r.s!=='足夠'}).forEach(function(r){p(r.s==='缺貨'?2:1,r.s==='缺貨'?55:68,r,'補貨：'+r.t,r.s==='缺貨'?'已經沒有了':'只剩 '+r.n+' 個')});
+  L.sort(function(a,b){return b.lv-a.lv||b.w-a.w});var red=0;L.forEach(function(x){if(x.lv===2&&++red>RULE.maxRed)x.lv=1});return L.slice(0,3)}
+function list(a,f,none){return a.length?a.map(f).join(''):'<li style="display:block" class="mut">'+none+'</li>'}
+function draw(){var pm=view==='pm';document.body.className=pm?'night':'';document.querySelectorAll('.sw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===view)});
+  $('date').textContent=md(T).replace('/',' 月 ')+' 日，星期'+'日一二三四五六'[T.getDay()];
+  var n=acts.filter(function(a){return done[a.id]}).length,left=acts.length-n;
+  $('t1').textContent=pm?'今天的事，做完了嗎':acts.length?'今天先做這 '+acts.length+' 件':'今天沒有急事';$('cnt').textContent=acts.length?n+' / '+acts.length:'';
+  $('todo').innerHTML=acts.map(function(a){var k=done[a.id];return'<li class="'+(k?'ok done':a.lv===2?'r':'a')+'"><div class="lt">'+(k?'好了':a.lv===2?'現在做':'今天看')+'</div><div><b>'+esc(a.b)+'</b><span>'+esc(a.why)+'</span></div><button class="do" type="button" data-id="'+esc(a.id)+'" aria-label="'+(k?'取消完成：':'標記做完：')+esc(a.b)+'">'+(k?'取消':'做完了')+'</button></li>'}).join('');
+  $('calm').textContent=!left?'都處理好了，'+(pm?'可以安心關門。':'可以安心喝咖啡。'):pm?'還有 '+left+' 件沒做完，明天一早先做。':'其他事情今天不急。';
+  var open=of('工作',function(r){return r.s!=='完成'}),soon=open.filter(function(r){return diff(r.d)<=0&&diff(r.d)>-7}),bill=of('帳單',function(r){return r.s==='未收'&&diff(r.d)<=0&&diff(r.d)>-7}),sum=function(a){return a.reduce(function(s,r){return s+r.n},0)},lt=late();
+  var w=of('收款').sort(function(a,b){return a.d-b.d}).slice(-4);
+  $('t2').textContent=pm?'本週已經收到':'未來 7 天會收到';
+  $('money').textContent=m(pm?(w.length?w[w.length-1].n:0):sum(soon)+sum(bill));
+  $('moneyp').innerHTML=pm?'<span class="mut">跟著你填的收款資料更新</span>':'<span class="mut">工作 '+m(sum(soon))+'，帳單 '+m(sum(bill))+'</span>'+(lt.length?'<br><span class="late">另有 '+m(sum(lt))+' 逾期還沒收，沒算進來</span>':'');
+  var run=open.filter(function(r){return r.s==='進行中'}),rep=of('回覆',function(r){return r.s==='等回覆'&&!done[r.k+r.id]}).sort(function(a,b){return a.d-b.d});
+  $('nj').textContent=run.length;$('njp').textContent=run.length?run[0].t+(run.length>1?'等':''):'現在沒有';
+  $('nr').textContent=rep.length;$('nrp').textContent=rep.length?(diff(rep[0].d)>0?'最久等了 '+diff(rep[0].d)+' 天':'都是今天問的'):'都回完了';
+  $('t3').textContent=pm?'明天的工作':'接下來的工作';
+  var jb=open.slice().sort(function(a,b){return a.d-b.d});if(pm)jb=jb.filter(function(r){return diff(r.d)===-1});
+  $('jobs').innerHTML=list(jb.slice(0,5),function(r){var x=diff(r.d);return'<li><span class="n">'+(x===0?'今天':x===-1?'明天':md(r.d))+'</span><span><strong>'+esc(r.t)+'</strong> <span class="mut nb">'+esc(r.id)+'</span></span><span class="n">'+m(r.n)+'</span></li>'},pm?'明天沒有排工作。':'沒有排定的工作。');
+  var mx=Math.max.apply(0,w.map(function(r){return r.n}).concat(1)),pv=w.slice(0,-1),av=pv.length?sum(pv)/pv.length:0,lw=w.length?w[w.length-1].n:0;
+  $('trt').textContent=!pv.length?'收款還看不出變化':lw>av*1.05?'本週收款比前幾週多':lw<av*.95?'本週收款比前幾週少':'本週收款跟前幾週差不多';
+  $('tr').innerHTML=w.map(function(r){return'<div><span class="n">'+m(r.n)+'</span><i style="height:'+Math.max(3,r.n/mx*120)+'px"></i>'+esc(r.t)+'</div>'}).join('');
+  pay()}
+function pay(){var a=of('帳單',function(r){return r.s==='分期'||(r.s==='未收'&&diff(r.d)>0)}).sort(function(x,y){return(x.s==='分期')-(y.s==='分期')||x.d-y.d});
+  if(!a.some(function(r){return r.id===sel})){sel=a.length?a[0].id:null;auto(a[0])}
+  $('due').innerHTML=a.length?a.map(function(r){var x=diff(r.d);return'<button type="button" data-id="'+esc(r.id)+'" aria-pressed="'+(r.id===sel)+'"><b>'+esc(r.id)+' '+esc(r.t)+'</b><span class="n" style="color:inherit">'+m(r.n)+'</span><span class="'+(r.s==='分期'?'':'late')+'">'+(r.s==='分期'?'分期付款中，照約定':'逾期 '+x+' 天')+'</span><span>'+(r.c?'上次 '+md(r.c):'未聯絡')+'</span></button>'}).join(''):'<p>沒有逾期的帳款。</p>';
+  var r=a.filter(function(r){return r.id===sel})[0];$('payr').hidden=!r;if(!r)return;var plan=r.s==='分期',x=diff(r.d);
+  $('tone').innerHTML=plan?'':['友善','提醒','堅定'].map(function(t,i){return'<button type="button" data-i="'+i+'" aria-pressed="'+(i===tone)+'">'+t+'</button>'}).join('');
+  $('msg').textContent=plan?'您好，謝謝您這期也照約定付款。\n下一期一樣照原本的日期就可以，有需要調整請提早跟我說。':[
+   '您好，這裡是巷口水電行。\n'+r.t+'（單號 '+r.id+'）的費用 '+m(r.n)+' 還沒收到，可能是漏看了。\n方便的時候再麻煩您處理，已經付款的話請忽略這則訊息，謝謝。',
+   '您好，'+r.t+'（單號 '+r.id+'）的 '+m(r.n)+' 已經超過約定日期 '+x+' 天。\n想請您這週內付款。如果一次付有困難，可以跟我說，我們一起談分期。',
+   '您好，單號 '+r.id+' 的 '+m(r.n)+' 已經逾期 '+x+' 天'+(r.c?'，先前也提醒過您':'')+'。\n請在 '+md(add(7))+' 前付款，或在這之前回電跟我確認付款日期。\n我希望能直接跟您把這件事談好，謝謝。'][tone];
+  $('next').textContent=plan?'下一步：不用催，照約定就好':'下一步：'+(r.c&&diff(r.c)<7?'上次聯絡不到一週，先等等':'今天可以聯絡');
+  $('help').textContent=!plan&&x>=RULE.helpDays?'已經超過 '+RULE.helpDays+' 天，可以問區公所的調解委員會或律師下一步怎麼做。':'';$('copy').textContent='複製訊息'}
+function auto(r){if(!r)return;var x=diff(r.d);tone=!r.c||x<RULE.billAmber?0:x<RULE.billRed?1:2}
+function load(rows){D=rows;done={};sel=null;acts=decide();draw()}
+function say(a){$('log').innerHTML=a.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')}
+function read(f){if(!f)return;var fr=new FileReader();fr.onerror=function(){say(['這個檔案打不開，請換一個 CSV 檔。'])};fr.onload=function(){var t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(fr.result)}catch(e){t=new TextDecoder('big5').decode(fr.result)}
+  var p=parse(t);if(!p.rows.length)return say(p.err.length?p.err.concat('畫面沒有改變。'):['檔案裡只有標題，沒有資料。畫面沒有改變。']);
+  load(p.rows);$('reset').hidden=false;say(['讀到 '+p.rows.length+' 筆資料，看板已經更新。'].concat(p.err.length?[p.err.length+' 行有問題，先跳過：']:[],p.err))};fr.readAsArrayBuffer(f)}
+function save(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'text/csv'}));a.download=n;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5e3)}
+function start(){load(parse(toCSV(sample())).rows)}
+$('todo').onclick=function(e){var b=e.target.closest('button');if(!b)return;var id=b.dataset.id;done[id]=!done[id];draw();var x=[].filter.call($('todo').querySelectorAll('button'),function(y){return y.dataset.id===id})[0];if(x)x.focus({preventScroll:true})};
+document.querySelector('.sw').onclick=function(e){var b=e.target.closest('button');if(b){view=b.dataset.v;draw()}};
+$('due').onclick=function(e){var b=e.target.closest('button');if(!b)return;sel=b.dataset.id;auto(of('帳單',function(r){return r.id===sel})[0]);pay()};
+$('tone').onclick=function(e){var b=e.target.closest('button');if(b){tone=+b.dataset.i;pay()}};
+$('copy').onclick=function(){var t=$('msg').textContent,b=this;function ok(){b.textContent='已複製'}function no(){var r=document.createRange();r.selectNodeContents($('msg'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='請長按選取後複製'}navigator.clipboard?navigator.clipboard.writeText(t).then(ok,no):no()};
+$('file').onchange=function(){read(this.files[0]);this.value=''};$('dl').onclick=function(){save(toCSV(sample()),'老闆看板範例.csv')};$('reset').onclick=function(){start();say([]);this.hidden=true};
+var dp=$('drop');['dragover','drop'].forEach(function(t){addEventListener(t,function(e){e.preventDefault()})});dp.addEventListener('dragover',function(){dp.classList.add('over')});dp.addEventListener('dragleave',function(){dp.classList.remove('over')});dp.addEventListener('drop',function(e){dp.classList.remove('over');read(e.dataTransfer.files[0])});
+$('away').onclick=function(){$('gl').innerHTML=(acts.length?acts.map(function(a){return'<li>'+esc(a.b)+'（'+esc(a.why)+'）</li>'}).join(''):'')+'<li>看「接下來的工作」，前一天先跟客人確認時間。</li><li>做完一件，就按一次「做完了」。</li>';$('guide').showModal()};$('close').onclick=function(){$('guide').close()};$('print').onclick=function(){print()};
+$('h1').textContent='帳單逾期 '+RULE.billRed+' 天、客戶等 '+RULE.replyRed+' 天、工作過了約定日、缺貨。最多同時亮 '+RULE.maxRed+' 個。';$('h2').textContent='帳單逾期 '+RULE.billAmber+' 天、客戶等 '+RULE.replyAmber+' 天、庫存快沒了。';
+start();
+</script></body></html>
